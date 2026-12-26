@@ -24,7 +24,17 @@ Des erreurs réelles, et ce qu'elles ont changé.
 
 ## 5. La mémoire trop lourde
 **Le fait.** Le fichier d'état, relu à chaque conversation, a atteint 90 000 caractères. L'agent n'en lisait parfois que des morceaux.
-**Le changement prévu.** Un fichier court pour l'essentiel, et un historique ouvert seulement au besoin.
+**Le changement.** Un fichier d'état limité à 10 000 caractères, et un historique ouvert seulement au besoin.
+
+## 6. La conversation trop longue
+**Le fait.** Une fin de sprint a demandé 625 actions dans la même conversation. L'agent y relisait jusqu'à 367 000 jetons à chaque action.
+**La cause.** Sécurité, tests, relecture et corrections s'enchaînaient sans jamais repartir à zéro.
+**Le changement.** Trois conversations neuves, reliées par le fichier d'état. Le gain reste à mesurer.
+
+## 7. L'attaque qui a vraiment touché
+**Le fait.** Pendant un test de sécurité en local, le script de l'agent a modifié un compte de démonstration.
+**La cause.** Faute de trouver la cible prévue, il en avait pris une autre, sur laquelle l'action était autorisée.
+**Le changement.** L'agent a remis les données en état et l'a écrit dans son rapport. Un script d'attaque n'a plus de cible de secours, et compare les données avant et après.
 
 ## Ce que j'en retiens
 

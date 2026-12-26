@@ -8,7 +8,8 @@
       "Bash(docker compose:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(terraform validate:*)"
+      "Bash(terraform validate:*)",
+      "Bash(/opt/agence/pousser)"
     ],
     "ask": [
       "Bash(git push:*)",

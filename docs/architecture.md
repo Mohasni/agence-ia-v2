@@ -8,9 +8,11 @@ Tout le reste est une **skill** : une fiche de savoir-faire lue au moment utile.
 
 | Skill | Rôle |
 |---|---|
+| Projet client | Démarrer un nouveau projet : besoins, dossier, première étape |
 | Conception | Sept étapes : besoins, cahier des charges, personas, arborescence, user stories, données, cas d'utilisation |
 | Maquette | Charte, écrans et états, avant tout code |
 | Développement | Une fonctionnalité à la fois : API et tests, puis interface |
+| Mobile | Application React Native et Expo, sans règle de calcul : l'API reste la seule source |
 | Vérification des écrans | Vrai navigateur, téléphone et ordinateur, comparaison avec la maquette |
 | Relecture | Sept contrôles avec une preuve chacun |
 | Sécurité | Attaquer en local, corriger, garder l'attaque comme test |
@@ -26,7 +28,7 @@ flowchart LR
     F --> N["Vrai navigateur"] --> K["Commit"]
 ```
 
-En fin de sprint s'ajoutent la sécurité, la relecture, puis le relecteur indépendant. Si le même défaut revient deux fois, l'agent s'arrête et le dit.
+En fin de sprint s'ajoutent la sécurité, les tests complets, la relecture, puis le relecteur indépendant, en [trois conversations](session-autonome.md). Si le même défaut revient deux fois, l'agent s'arrête et le dit.
 
 ## La mémoire
 
@@ -36,7 +38,9 @@ Chaque fonctionnalité démarre dans une conversation neuve. L'agent ne se souvi
 |---|---|
 | Règles générales | Stack, points d'arrêt, définition de « fini » |
 | État du projet | Où on en est, décisions prises, questions ouvertes |
-| Leçons | Une ligne par erreur corrigée ([extrait](../memoire/lecons-exemple.md)) |
+| Leçons générales | Une ligne par erreur corrigée, utile à tous les projets ([extrait](../memoire/lecons-exemple.md)) |
+| Leçons du projet | Les cas précis, lus seulement pour ce projet |
+| Historique | Le détail des sprints finis, ouvert seulement au besoin |
 | Commits et Issues | Ce qui a été fait, et pourquoi |
 
 ## Les garde-fous
@@ -48,3 +52,4 @@ Les consignes disent ce qu'il faut faire. Les barrières techniques limitent ce 
 3. **Rien d'exposé** : tout ce qu'il lance écoute sur la machine locale.
 4. **Aucune clé de production** à sa portée. Il prépare les fichiers de déploiement, je lance.
 5. **Des points d'arrêt** : cahier des charges, email réel, dépense, mise en ligne, envoi vers GitHub.
+6. **Un envoi contrôlé.** L'agent demande, j'accepte depuis Telegram, puis un script qu'il ne peut pas modifier cherche les secrets et envoie.

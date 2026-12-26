@@ -1,6 +1,6 @@
 # Agence IA v2
 
-> Un agent principal, neuf savoir-faire et un relecteur indépendant, à la place des 28 agents de la [première version](https://github.com/Mohasni/agence-ia-multi-agents). Projet personnel, décembre 2026.
+> Un agent principal, onze savoir-faire et un relecteur indépendant, à la place des 28 agents de la [première version](https://github.com/Mohasni/agence-ia-multi-agents). Projet personnel, décembre 2026.
 
 **English summary.** After running a 28-agent "web agency" and measuring where it failed, I rebuilt it around a single main agent (Claude Code) with on-demand skills, an independent reviewer, strict guardrails and unattended runs. This repository shows the design, selected skills, the run script and what I learned from real mistakes.
 
@@ -13,10 +13,11 @@
 | | |
 |---|---|
 | **Objectif** | Mener une application web de la conception au déploiement, avec un humain qui décide aux moments importants |
-| **Organisation** | 1 agent principal, 9 skills chargées à la demande, 1 relecteur qui n'écrit jamais de code |
+| **Organisation** | 1 agent principal, 11 skills chargées à la demande, 1 relecteur qui n'écrit jamais de code |
 | **Moteur** | Claude Code sur un serveur Ubuntu ARM (Oracle Cloud), avec un utilisateur Linux dédié et sans droits d'administration |
 | **Autonomie** | Travaille seul pendant des heures, attend les limites d'usage, reprend, et s'arrête quand il a besoin d'un humain |
-| **Statut** | En service sur un projet pilote full-stack (Java Spring Boot, React, PostgreSQL) |
+| **Pilotage** | Depuis le téléphone, avec un bot Telegram : suivre, répondre, arrêter, accepter un envoi |
+| **Statut** | En service sur un projet pilote web et mobile (Java Spring Boot, React, React Native, PostgreSQL) |
 
 ## De 28 agents à 1
 
@@ -34,7 +35,7 @@
 flowchart TD
     H["Moi<br/>je décide et je valide"]
     A["Agent principal"]
-    S["9 skills<br/>chargées à la demande"]
+    S["11 skills<br/>chargées à la demande"]
     M[("Mémoire<br/>STATUT, LEÇONS, commits")]
     T["Preuves<br/>tests, navigateur, scans"]
     R["Relecteur<br/>ne modifie rien"]
@@ -46,7 +47,7 @@ flowchart TD
     R -->|résultat relu| H
 ```
 
-**Les 9 skills :** conception, maquette, développement, vérification des écrans, relecture, sécurité, suivi GitHub, RGPD, déploiement.
+**Les 11 skills :** démarrage d'un projet, conception, maquette, développement, mobile, vérification des écrans, relecture, sécurité, suivi GitHub, RGPD, déploiement.
 
 Détails : [docs/architecture.md](docs/architecture.md)
 
@@ -57,7 +58,7 @@ Détails : [docs/architecture.md](docs/architecture.md)
 | [`docs/`](docs/) | Architecture, déroulement d'une session autonome, erreurs réelles et corrections |
 | [`skills/`](skills/) | Deux skills : attaquer sa propre application, et se relire avec des preuves |
 | [`agents/`](agents/) | Les consignes du relecteur indépendant |
-| [`outils/`](outils/) | Le script Bash des sessions sans surveillance |
+| [`outils/`](outils/) | Le lanceur Bash : enchaîne les stories, attend, reprend, s'arrête sur une question |
 | [`garde-fous/`](garde-fous/) | Un exemple de permissions : autorisé, à demander, interdit |
 | [`memoire/`](memoire/) | Un extrait des leçons que l'agent écrit après ses erreurs |
 
@@ -75,6 +76,8 @@ Deux sprints du projet pilote :
 
 Soit près de **40 % de moins** par fonctionnalité. Deux choses ont changé en même temps : le découpage, et un modèle moins cher pour le code courant. Je ne peux donc pas dire quelle part revient à chacune.
 
+**Où part la consommation.** Sur 24 heures et environ 3 000 actions, l'agent relisait en médiane **165 000 jetons à chaque action**, et jusqu'à 367 000. Les plus longues conversations étaient les fins de sprint. Je les ai donc découpées en trois ; le gain reste à mesurer.
+
 ## Ce que j'en ai appris
 
 1. **Un seul contexte vaut mieux qu'une hiérarchie.** Chaque passage de relais perdait de l'information.
@@ -82,13 +85,14 @@ Soit près de **40 % de moins** par fonctionnalité. Deux choses ont changé en 
 3. **Un agent se trompe surtout quand il dit « fini ».** Il faut des preuves, un relecteur, et un humain qui utilise vraiment le produit.
 4. **Les règles écrites ne suffisent pas.** Les limites importantes sont dans les permissions et les droits Linux.
 5. **Le projet doit pouvoir s'arrêter proprement.** Poser une question vaut mieux que deviner.
+6. **Une longue conversation coûte cher.** L'agent la relit à chaque action : mieux vaut plusieurs conversations courtes et un bon fichier d'état.
 
 Les erreurs réelles sont racontées dans [docs/lecons-apprises.md](docs/lecons-apprises.md).
 
 ## Compétences mobilisées
 
 - **IA appliquée** : conception d'agents, skills, choix de modèles, maîtrise des coûts
-- **DevOps et Linux** : Bash, isolation par utilisateur, permissions, reprise après interruption, Docker
+- **DevOps et Linux** : Bash, isolation par utilisateur, permissions, services systemd, reprise après interruption, Docker
 - **Sécurité** : moindre privilège, tests d'intrusion en local, OWASP ZAP, Trivy
 - **Méthode** : user stories, sprints, preuves, retours d'expérience
 
@@ -96,8 +100,11 @@ Les erreurs réelles sont racontées dans [docs/lecons-apprises.md](docs/lecons-
 
 - [x] Conception, développement, tests, sécurité et relecture
 - [x] Sessions autonomes de plusieurs heures
+- [x] Skill pour les applications mobiles
+- [x] Pilotage depuis le téléphone, envoi sur GitHub après accord
+- [ ] Mesurer le gain de la fin de sprint découpée
+- [ ] Un plafond de consommation par session
 - [ ] Premier déploiement réel sur AWS
-- [ ] Skill pour les applications mobiles
 - [ ] Un projet complet, du premier besoin à la mise en ligne
 
 ## Auteur
