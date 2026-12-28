@@ -76,7 +76,7 @@ Deux sprints du projet pilote :
 
 Soit près de **40 % de moins** par fonctionnalité. Deux choses ont changé en même temps : le découpage, et un modèle moins cher pour le code courant. Je ne peux donc pas dire quelle part revient à chacune.
 
-**Où part la consommation.** Sur 24 heures et environ 3 000 actions, l'agent relisait en médiane **165 000 jetons à chaque action**, et jusqu'à 367 000. Les plus longues conversations étaient les fins de sprint. Je les ai donc découpées en trois ; le gain reste à mesurer.
+**Où part la consommation.** Sur 24 heures et environ 3 000 actions, l'agent relisait en médiane **165 000 jetons à chaque action**, et jusqu'à 367 000. Les plus longues conversations étaient les fins de sprint. Je les ai donc découpées en trois. La première a coûté environ 13 $, contre 19 à 45 $ pour les trois précédentes, mais sur un sprint plus petit : le gain reste à confirmer.
 
 ## Ce que j'en ai appris
 
@@ -102,7 +102,8 @@ Les erreurs réelles sont racontées dans [docs/lecons-apprises.md](docs/lecons-
 - [x] Sessions autonomes de plusieurs heures
 - [x] Skill pour les applications mobiles
 - [x] Pilotage depuis le téléphone, envoi sur GitHub après accord
-- [ ] Mesurer le gain de la fin de sprint découpée
+- [x] Application du projet pilote codée en entier, web et mobile
+- [ ] Confirmer le gain de la fin de sprint découpée
 - [ ] Un plafond de consommation par session
 - [ ] Premier déploiement réel sur AWS
 - [ ] Un projet complet, du premier besoin à la mise en ligne

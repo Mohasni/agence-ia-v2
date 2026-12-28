@@ -17,7 +17,7 @@ flowchart TD
 ## Les choix
 
 - **Une phrase de fin exacte** (« US5.1 : FINIE »). Le script ne devine pas si le travail est terminé : sans cette phrase, il s'arrête.
-- **La reprise.** À la limite d'usage, le script lit l'heure de retour, attend, et reprend la même conversation. Après une coupure, il repart de la dernière étape finie.
+- **La reprise.** À la limite d'usage, celle de la session ou celle de la semaine, le script lit l'heure de retour, attend, et reprend la même conversation. Après une coupure, il repart de la dernière étape finie.
 - **Une question arrête tout.** L'agent décide seul des détails et les note. Pour un vrai choix, il s'arrête et propose une réponse.
 - **La fin de sprint en trois conversations.** Chacune repart à zéro et passe le relais par le fichier d'état. Les contrôles restent les mêmes.
 - **Rien n'est envoyé sur GitHub sans mon accord.** L'agent fait ses commits en local, puis demande.

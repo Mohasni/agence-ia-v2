@@ -6,7 +6,7 @@
 #
 # - Code courant sur un modèle économique, fin de sprint sur un modèle plus fort.
 # - Fin de sprint en 3 conversations neuves : sécurité, tests, relecture.
-# - Limite d'usage : attend l'heure annoncée, puis reprend la même conversation.
+# - Limite d'usage (de la session ou de la semaine) : attend l'heure annoncée, puis reprend la même conversation.
 # - Question pour le responsable : s'arrête. La réponse va dans .runs/<nom>-reponse.txt, puis on relance.
 # - Une étape finie laisse un fichier .ok : relancer le script reprend là où il en était.
 # Version adaptée pour la publication. CLAUDE_BIN permet de tester avec un faux agent.
@@ -35,13 +35,18 @@ open(base + ".fin", "w").write(texte + "\n")
 attente = 0
 if len(texte) < 400 and re.search(r"hit your .*limit|usage limit", texte, re.I):
     attente = 3600
-    m = re.search(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)", texte, re.I)
+    # « resets 11pm (UTC) », ou avec une date pour la limite de la semaine : « resets Dec 28, 6am (UTC) »
+    m = re.search(r"resets\s+(?:([A-Z][a-z]{2})[a-z]*\s+(\d{1,2})(?:,|\s+at)?\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)", texte)
     if m:
-        heure = int(m[1]) % 12 + (12 if m[3].lower() == "pm" else 0)
+        heure = int(m[3]) % 12 + (12 if m[5] == "pm" else 0)
         ici = dt.datetime.now(dt.timezone.utc)
-        retour = ici.replace(hour=heure, minute=int(m[2] or 0), second=0)
-        if retour <= ici: retour += dt.timedelta(days=1)
-        attente = int((retour - ici).total_seconds()) + 120
+        retour = ici.replace(hour=heure, minute=int(m[4] or 0), second=0)
+        if m[1]:
+            mois = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(m[1]) + 1
+            retour = retour.replace(day=1).replace(month=mois, day=int(m[2]))
+            if (ici - retour).days > 180: retour = retour.replace(year=retour.year + 1)
+        elif retour <= ici: retour += dt.timedelta(days=1)
+        attente = max(60, int((retour - ici).total_seconds()) + 120)
 open(base + ".attente", "w").write(str(attente))
 PY
 }
